@@ -64,7 +64,8 @@ def main(dataset, ckpt_path, image_size,  infer_times):
     print('Load from ckpts of epoch {}'.format(ckpt['epoch']))
     ckpt_args = ckpt['args']
     det_path = None
-    data_path = './building3d/b3d'
+    #data_path = './building3d/b3d'
+    data_path = './Vaihingen/out/test'
     
     test_dataset = testOutdoorBuildingDataset(data_path, det_path, phase='test', image_size=image_size, rand_aug=False,
                                               inference=True)
@@ -106,8 +107,9 @@ def main(dataset, ckpt_path, image_size,  infer_times):
 
     pixels, pixel_features = get_pixel_features(image_size=image_size)
     num=0
-    roof_dir = "./building3d/Tallinn/test/"
-    result_dir = "./results/"
+    #roof_dir = "./building3d/Tallin/test/"
+    roof_dir = "./Vaihingen/out/test/"
+    result_dir = "./resultsV/"
     
     for data_i, data in enumerate(test_dataloader):
         print(num)

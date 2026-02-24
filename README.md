@@ -1,3 +1,16 @@
+
+sudo docker run --gpus all -it -v ~/repos/review/:/bwlocal bwformer:cuda12.1
+
+python run_pipeline.py \
+  --input_las data/test_las/building_272.0.laz \
+  --checkpoint_path external/BWformer/checkpoint.pth \
+  --output_obj external/BWformer/out/building_272.0.obj \
+  --image_size 256 \
+  --infer_times 3
+
+python external/BWformer/run_pipeline.py   --input_las data/test_las/building_272.0.laz   --checkpoint_path external/BWformer/checkpoint.pth   --output_obj external/BWformer/out/building_272.0.obj   --image_size 256   --infer_times 3
+
+
 # [CVPR2025] BWFormer: Building Wireframe Reconstruction from airborne LiDAR point clouds with Transformer 
 Official implementation of 'BWFormer: Building Wireframe Reconstruction from airborne LiDAR point clouds with Transformer'. 
 
